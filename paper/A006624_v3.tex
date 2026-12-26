@@ -1,0 +1,724 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\pair}[1]{\binom{#1}{2}}
+\title{Zarankiewicz thresholds for $14\times17$ and $15\times18$ binary matrices}
+\author{Carlo Corti\\Independent researcher\\\texttt{carlo.corti@outlook.com}}
+\date{December 2026}
+\hypersetup{pdfauthor={Carlo Corti},pdftitle={Zarankiewicz thresholds for 14 by 17 and 15 by 18 binary matrices}}
+\begin{document}
+\maketitle
+\begin{abstract}
+How many ones force two rows of a binary matrix to have at least
+four ones in common? We obtain the thresholds 103 for $14\times17$
+and 114 for $15\times18$, the terms at indices 14 and 15 of OEIS
+A006624. For fourteen rows and seventeen columns, counting forces a hypothetical
+admissible matrix of weight 103 to have five rows of size eight. We eliminate one
+height distribution and classify the remaining patterns by two
+families of small multigraphs. The five resulting compatibility graphs
+have clique numbers $7,8,8,6,8$, all short of the nine required.
+We include the complete calculation. With eighteen columns a direct
+count and two row deletions suffice, and one matrix attains the
+bounds for all three row counts from thirteen to fifteen.
+The arguments recover the needed upper bounds at thirteen rows
+independently of Kay's tables. Lean checks both matrices and selected
+arithmetic steps.
+\end{abstract}
+
+\noindent\textbf{2020 Mathematics Subject Classification.}
+Primary 05C35, Secondary 05D05, 05C85.
+
+\smallskip
+\noindent\textbf{Key words and phrases.} Zarankiewicz problem, binary matrix,
+bounded intersections, multigraph, clique, OEIS A006624.
+
+\section{The threshold and the construction}\label{sec:start}
+
+Write $Z(m,b)=z(m,b;2,4)$ for the maximum weight (number of ones)
+of an $m\times b$ binary matrix in which any two distinct rows have
+at most three common ones. We identify a row with its support and
+call such matrices admissible. Transposing interchanges both
+dimensions of the matrix and both dimensions of the forbidden pattern.
+An admissible example of weight $Z$ gives one of each smaller weight
+by deleting ones, while every matrix of weight $Z+1$ violates the
+condition. Thus the least forcing weight in OEIS A006624~\cite{oeis}
+is $a(n)=Z(n,n+3)+1$.
+
+\begin{theorem}\label{th:main}
+$Z(14,17)=102$. Consequently $a(14)=103$.
+\end{theorem}
+
+Revision 24 of the entry ends at $a(9)=57$. In Appendix A.3 of
+Kay~\cite{kay}, the horizontal coordinate counts rows and the vertical
+coordinate counts columns. The first four maxima below come from
+that computational table. The last two are proved here.
+\[
+\begin{array}{c|rrrr|rr}
+ n&10&11&12&13&14&15\\
+ \hline
+ Z(n,n+3)&64&74&84&93&102&113\\
+ a(n)&65&75&85&94&103&114
+\end{array}
+\]
+Guy~\cite[Table 3]{guy} tabulates earlier thresholds. Related cases
+with zero, one and two extra columns are treated in
+\cite{square,one,two}. In particular, the reduction for $14\times16$
+in~\cite[Sec.~4]{two} also singles out the rows of sizes eight and nine.
+Kay gives $Z(13,17)=96$ and $Z(13,18)=99$. The cells $(14,17)$,
+$(14,18)$ and $(15,18)$ are blank in that table.
+We make no claim of priority.
+We treat eighteen columns in Section~\ref{sec:18}.
+
+Summing the weights obtained by deleting each row of a $14\times17$
+matrix of weight $W$ gives $13W\le14\cdot96$, hence $W\le103$.
+The issue is whether equality in this rounded bound is possible.
+We prove the required thirteen-row inequality directly.
+
+Here is a witness for $Z(14,17)\ge102$. Read each line as one row, from left to right.
+\begin{center}
+\begin{minipage}{0.30\linewidth}
+\begin{verbatim}
+11111111000000000
+11100000111110000
+00011100111001100
+00010011100111010
+10001010010100111
+01110000001001011
+00101100100010011
+00110001010010101
+01000011101000101
+10001001001011001
+01000101010101001
+11000100000011110
+00100101001100110
+00100000100101101
+\end{verbatim}
+\end{minipage}
+\end{center}
+The row sizes are $8^5,7^8,6$, with exponents denoting multiplicities.
+Their sum is 102. Direct intersection of the $\pair{14}=91$ row pairs
+gives maximum three. Equivalently, each of the $\binom{17}{4}=2380$
+four-sets of columns occurs in at most one row. The last row is
+especially useful for understanding the upper bound: a row of size
+six at weight 103 would leave 97 ones on thirteen rows.
+
+\section{Counting incidences}\label{sec:counts}
+
+We use seventeen columns until Section~\ref{sec:18}. For a selected
+family of $k$ rows let $c_j$ count their ones in column $j$. For any
+nonnegative integer $\tau$,
+\begin{equation}\label{eq:cost}
+ \sum_j\pair{c_j}=\sum_{i<i'}|R_i\cap R_{i'}|\le3\pair{k},
+ \qquad
+ \pair{c}\ge \tau c-\pair{\tau+1}.
+\end{equation}
+The difference is $(c-\tau)(c-\tau-1)/2$, zero just at $\tau,\tau+1$.
+For $L$ incidences in $b>0$ positions the minimum pair cost is
+\[
+ F(b,L)=b\pair{q}+q(L-bq),\qquad q=\lfloor L/b\rfloor.
+\]
+Only balanced sizes attain it: moving one incidence from a larger
+size to a smaller one decreases the cost strictly whenever their
+difference exceeds one. In particular
+$F(b,L+1)-F(b,L)=\lfloor L/b\rfloor$. For a split of a fixed total
+between two groups, moving one incidence from the group with smaller
+mean to the one with larger mean cannot decrease the sum of minima:
+the marginal gain in cost is at least the marginal saving.
+We use this minimum as a lower bound even when the balanced sizes
+may be incompatible with the row constraints.
+
+\begin{lemma}\label{lem:cap}
+In an admissible matrix with $(m,W)=(13,97)$ or $(14,103)$, every
+row has size at most nine. Among rows of size at least eight, there
+are at most six rows, at most four if one has size nine, and at most
+two of size nine.
+\end{lemma}
+\begin{proof}
+Fix a row of size $r$. On its support the other rows have altogether
+$B\le3(m-1)$ ones. Apply \eqref{eq:cost} to these $m-1$ rows with
+$\tau=3$ inside the support and $\tau=7$ outside. This gives
+\[
+ 3\pair{m-1}\ge 7(W-r)-4\,B-6r-28(17-r).
+\]
+At $r=10$ and $B=3(m-1)$ the right side is respectively 209 and
+239, against budgets $3\pair{12}=198$ and $3\pair{13}=234$. After this substitution for $B$,
+the right side increases by 15 per unit increase of $r$.
+For the remaining assertions the following three subfamilies already
+exceed their budgets, even when the indicated row sizes are only minima.
+\[
+\begin{array}{c|r|r|r}
+\text{sizes}&L&F(17,L)&3\pair{k}\\ \hline
+9^3&27&10&9\\
+9,8^4&41&31&30\\
+8^7&56&66&63
+\end{array}
+\]
+\end{proof}
+
+For brevity we call rows of a given size nines, eights or sevens as appropriate.
+Call the rows of size eight or nine \emph{heavy}. From now on $h_j$
+counts only heavy rows. A column of height $h$ meets $h$ heavy rows.
+We call columns of heights one through four singles, doubles,
+triples and quadruples, respectively. Their full sums also include
+the incidences of the remaining rows.
+A further row $R$ will be called light when its size is seven. With
+$k$ heavy rows, every light row satisfies
+\begin{equation}\label{eq:light}
+ \sum_{j\in R}h_j\le3k.
+\end{equation}
+This is the sum of its intersections with the heavy rows.
+
+\begin{proposition}[Upper bound in Kay~{\cite[Appendix A.3]{kay}}]\label{prop:13}
+$Z(13,17)\le96$.
+\end{proposition}
+\begin{proof}
+Suppose the weight is 97. Write $a,b$ for the numbers of nines and
+eights, and $d$ for the sum of shortfalls below seven. Then
+$2a+b=6+d$. Lemma~\ref{lem:cap} gives $a\le2$, $a+b\le6$ and
+$a+b\le4$ if $a>0$. Hence $d=0$ and $(a,b)=(2,2)$ or $(0,6)$.
+
+For $(a,b)=(2,2)$ the heights sum to 34. Their minimum pair cost is 17
+and the budget is 18. By \eqref{eq:cost} with $\tau=1$ the slack is one. A zero or a triple costs
+one unit, larger heights cost at least three, and a zero would
+require two triples to keep the sum at 34. Thus either all heights
+are two or a single and a triple replace two doubles.
+Even the seven smallest heights available to a light row sum to at least 13, contradicting
+\eqref{eq:light}.
+
+For $(a,b)=(0,6)$ the heights sum to 48. Their minimum pair cost is 45,
+the entire budget. There are three columns of height two and fourteen
+of height three. Each light row must contain all three columns of
+height two, since $7\cdot3-18=3$. The seven light rows must therefore
+have disjoint four-sets in the remaining fourteen columns. This would
+require 28 positions.
+\end{proof}
+
+\section{Why five heavy rows are necessary}\label{sec:profiles}
+
+Suppose now that $W=103$ on fourteen rows. Proposition~\ref{prop:13}
+forces every row to have size at least seven. By Lemma~\ref{lem:cap} the only possible sizes are seven, eight
+and nine. Again writing $a,b$ for the numbers of nines and eights,
+the excess over $14\cdot7$ gives $2a+b=5$. We eliminate the two possibilities
+with a nine by counting pairs among the light rows.
+
+\begin{lemma}\label{lem:nines}
+Neither $9^2,8,7^{11}$ nor $9,8^3,7^{10}$ is possible.
+\end{lemma}
+\begin{proof}
+\emph{Two nines.} For $9^2,8$ the total height is 26. The pair-cost budget of nine forces
+eight columns of height one and nine of height two. Each light row
+uses at least five of the former by \eqref{eq:light}. With at least
+55 of the 77 light incidences there, the pair cost is at least
+\[
+ F(8,55)+F(9,22)=162+17>3\pair{11}.
+\]
+Moving further incidences into the denser group only increases this bound.
+
+\emph{One nine.} For $9,8^3$ the total height is 33. Relative to the line $h-1$ in
+\eqref{eq:cost}, the slack is $18-(33-17)=2$. A column of height
+zero or three consumes one unit, and a height of four costs three.
+Let $z,s,t$ count heights zero, one and three. Then
+\[
+ z+t\le2,\qquad 2z+s-t=1.
+\]
+\emph{With a zero.} If $z>0$ the only possibility is $(z,s,t)=(1,0,1)$.
+Each light row must use the zero and avoid the triple to save two
+units from $7\cdot2$ in \eqref{eq:light}. The ten light rows cost
+at least $\pair{10}+F(15,60)=135$, their full budget. Thus each
+double column contains four light incidences. The nine meets at most
+nine incidences of the other heavy rows, so all its columns must be
+doubles. It meets the light rows $9\cdot4=36$ times, exceeding 30.
+
+\emph{Without a zero.} Now $z=0$, $s=t+1\le3$, and there are $18-2\,s$ doubles.
+Write $\ell_j$ for the number of light rows using column $j$.
+Let $S=\sum_{h_j=1}\ell_j$ and $T=\sum_{h_j=3}\ell_j$.
+Summing \eqref{eq:light} gives $S-T\ge20$. There are $70-S-T$
+light incidences in doubles. We bound the cost of the singles and
+doubles twice, ignoring any cost in triples. Slopes seven and three
+in \eqref{eq:cost} give
+\begin{align*}
+135&\ge 7\,S-28\,s+3(70-S-T)-6(18-2\,s)\\
+   &=102-16\,s+4\,S-3T\ge182-16\,s+T .
+\end{align*}
+Thus $s=3$ and $T\le1$. Slopes six and four now give
+\[
+ 135\ge6\,S-63+4(70-S-T)-120\ge137-2T.
+\]
+Hence $T=1$ and equality holds throughout the last display.
+Thus $S=21$. Equality at slopes six and four restricts the
+light counts to six or seven on singles and four or five on doubles.
+Their totals are 21 on three singles and 48 on twelve doubles,
+so every single has seven and every double has four. If the nine
+uses $p$ singles and $q$ triples, then $q\le p$ by its intersections
+with the three eights. Also $q\le t=2$. Its intersections with the light rows total at
+least $7p+4(9-p-q)\ge36-q\ge34$, exceeding 30.
+\end{proof}
+
+\section{The five patterns}\label{sec:five}
+
+We are left with $8^5,7^9$. The argument below classifies just the
+five heavy rows up to permutations of those rows and of the columns.
+This use of a small family of heavy rows follows the approach to a different intersection bound in~\cite[Sec.~3]{precedent}.
+
+Write $n_i$ for the number of columns of height $i$ and $D$ for
+the sum of the ten heavy pair deficits $3-|R_i\cap R_j|$.
+The total height is 40. Subtracting $2h-3$ from the pair cost gives
+\[
+ 3n_0+n_1+n_4+3n_5+D=30-2\cdot40+3\cdot17=1.
+\]
+In particular $n_0=n_5=0$. The width and total height now
+give Table~\ref{tab:cases}.
+\begin{table}[htbp]\centering
+\caption{Counts $n_i$ of columns of heavy height $i$ and total deficit $D$.}\label{tab:cases}
+$\displaystyle
+\begin{array}{c|rrrr|r}
+ &n_1&n_2&n_3&n_4&D\\ \hline
+ \mathrm{I}&0&11&6&0&1\\
+ \mathrm{II}&1&9&7&0&0\\
+ \mathrm{III}&0&12&4&1&0
+\end{array}$
+\end{table}
+
+In case I each light row uses at most one triple by \eqref{eq:light}.
+The doubles receive at least 54 of the 63 light incidences.
+At this split $54/11>9/6$, so the marginal comparison applies again. Even the
+minimum cost $F(11,54)+F(6,9)=106+3=109$ exceeds $3\pair{9}=108$.
+
+In both remaining cases every pair of heavy rows meets exactly three
+times. Label these rows $a,b,c,d,e$. Once the columns of height at
+least three are specified, the multiplicity of a double $ij$ is
+three minus the number of such columns containing $i,j$. Moreover
+each heavy row sees twelve other heavy incidences in its eight columns.
+Consequently, if it belongs to $\sigma$ singles, $\nu$ triples and $\rho$ quadruples, then
+\begin{equation}\label{eq:local}
+ \nu+2\rho-\sigma=4.
+\end{equation}
+
+\paragraph{Case II.}
+Let the singleton be $a$. By \eqref{eq:local}, $a$ lies in five
+triples and each other vertex in four. Represent each triple by the
+edge joining the two omitted vertices, retaining multiplicity.
+The resulting loopless multigraph has degrees $2,3,3,3,3$.
+For vertices $i,j$ of degrees $d_i,d_j$ and edge multiplicity $m_{ij}$,
+the number of triples containing both is $7-d_i-d_j+m_{ij}$.
+This is $2+m_{ij}$ at $a$ and $1+m_{ij}$ elsewhere.
+Both must be at most three. Hence edges at $a$ are simple and all other
+multiplicities are at most two.
+
+Name the neighbors of $a$ by $b,c$. After removing $a$, the degrees
+on $b,c,d,e$ are $2,2,3,3$. Put $x=m_{bc}$. Comparing the two sides
+of the cut $\{b,c\},\{d,e\}$ gives $m_{de}=x+1$, so $x=0$ or $1$.
+The matrix of cross multiplicities has all row and column sums $2-x$.
+Interchanging $d,e$ if necessary, it has the form
+\[
+ \begin{pmatrix}u&2-x-u\\2-x-u&u\end{pmatrix},
+ \qquad (x,u)\in\{(0,0),(0,1),(1,0)\}.
+\]
+The singleton identifies $a$, so its two neighbors form an intrinsic
+unordered pair $\{b,c\}$. Thus $x=m_{bc}$ is invariant. The smaller
+cross multiplicity $u$ is invariant as well, since relabeling can only
+permute rows and columns of the cross matrix. Together these two
+invariants distinguish the three cases.
+
+\paragraph{Case III.}
+Let $abcd$ be the quadruple. Equation~\eqref{eq:local} puts $e$ in
+all four triples and each other vertex in two. Removing $e$ from
+each triple gives a loopless 2-regular multigraph on four vertices.
+It is a four-cycle or two disjoint doubled edges. These possibilities
+are distinguished by the presence of parallel edges.
+
+Conversely, in II the doubles have multiplicity $1-m_{ij}$ at
+$a$ and $2-m_{ij}$ elsewhere, nonnegative for each listed choice.
+In III write $m_{ij}$ for the multiplicity after removing $e$.
+A pair among $a,b,c,d$ occurs in the quadruple and in $m_{ij}$
+triples, so needs $2-m_{ij}\ge0$ doubles. Each pair at $e$ needs
+one double. Thus every pair meets three times. If a heavy row uses
+$r$ columns, its twelve intersections count $r-\sigma+\nu+2\rho$ by height.
+The prescribed singles, triples and quadruples satisfy
+\eqref{eq:local}, so $r=8$. Summing gives 40 incidences and hence
+nine doubles in II or twelve in III. All five patterns exist and are
+pairwise inequivalent, since the two cases have different heights.
+
+\section{The finite calculation}\label{sec:graphs}
+
+For a pattern $H$ take as vertices the seven-subsets of the seventeen
+column positions meeting each heavy row in at most three positions.
+Equal columns in $H$ still have distinct positions. Join two vertices
+when their intersection has size at most three. Repeated light rows
+are impossible. Since admissibility constrains only pairs of rows,
+a completion exists if and only if this graph has a clique of size nine.
+
+\begin{table}[htbp]\centering
+\caption{Compatibility graphs and their clique numbers.}\label{tab:graphs}
+\begin{tabular}{lrrc}
+\toprule
+Pattern & Vertices & Edges & Clique number\\
+\midrule
+II $(0,0)$ &264&13\,827&7\\
+II $(0,1)$ &266&13\,763&8\\
+II $(1,0)$ &265&13\,784&8\\
+III, doubled edges &216&9\,216&6\\
+III, four-cycle &224&11\,256&8\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Here is the entire computation in Python 3 (tested with 3.12.3). The inputs give the high columns and any singleton, followed by
+the expected vertex count, edge count and clique number. The list
+$P$ contains the candidate seven-sets. The set $N[i]$ stores
+the neighbors of vertex $i$ with smaller indices. Every nonempty
+clique in a candidate set $U$ has a unique largest vertex $i$.
+The remaining vertices form a clique in $U\cap N[i]$. Conversely
+any such clique extends by $i$. Induction on the requested size
+proves the recursion, including the empty clique and the cutoff
+$|U|<k$. For each row of Table~\ref{tab:graphs} the program verifies a
+clique of the reported size and excludes one vertex more. Every
+larger clique contains such a subset. This excludes weight 103
+and, by deletion of ones, all higher weights. Hence $Z(14,17)\le102$,
+completing the proof of Theorem~\ref{th:main}.
+
+\medskip
+\noindent\begin{minipage}{\linewidth}\small
+\begin{verbatim}
+from itertools import combinations as C
+V = set("abcde")
+pairs = list(C(sorted(V), 2))
+def verify(high, vertices, edges, omega):
+    # Each column is a set of heavy row labels.
+    cols = list(map(set, high))
+    for p in pairs:
+        k = 3 - sum(set(p) <= s for s in cols)
+        if k < 0: raise ValueError(p)
+        cols.extend([set(p)] * k)
+    H = [{j for j,s in enumerate(cols) if i in s} for i in sorted(V)]
+    if len(cols) != 17 or any(len(r) != 8 for r in H):
+        raise ValueError(H)
+    P = [s for s in map(set, C(range(17), 7))
+         if all(len(s & r) <= 3 for r in H)]
+    N = [{j for j in range(i) if len(P[j] & s) <= 3}
+         for i,s in enumerate(P)]
+    def clique(U, k):
+        if k == 0:
+            return True
+        return len(U) >= k and any(clique(U & N[i], k-1) for i in U)
+    U = set(range(len(P)))
+    if (len(P), sum(map(len,N))) != (vertices, edges):
+        raise ValueError("graph size")
+    if not clique(U, omega) or clique(U, omega+1):
+        raise ValueError("clique number")
+    print(vertices, edges, omega)
+for x,u,n,m,w in [(0,0,264,13827,7), (0,1,266,13763,8),
+                  (1,0,265,13784,8)]:
+    # Each edge names the two labels omitted by its triple.
+    v = 2-x-u
+    edges = ["ab","ac"] + ["bc"]*x + ["de"]*(x+1)
+    edges += ["bd","ce"]*u + ["be","cd"]*v
+    verify(["a"] + [V-set(e) for e in edges], n, m, w)
+for F,n,m,w in [("ab ab cd cd",216,9216,6),
+                ("ab bc cd da",224,11256,8)]:
+    verify(["abcd"] + ["e"+e for e in F.split()], n, m, w)
+\end{verbatim}
+\end{minipage}
+
+\section{Three exact maxima with eighteen columns}\label{sec:18}
+
+With one more column, the problem admits a short counting proof.
+Kay~\cite[Appendix A.3]{kay} tabulates $Z(13,18)=99$, which already
+implies the upper bounds 106 and 113 by successive row deletions.
+We derive the bound 99 independently and use a single matrix to
+show that all three bounds are sharp.
+
+\begin{theorem}\label{th:next}
+$Z(13,18)=99$, $Z(14,18)=106$ and $Z(15,18)=113$.
+In particular $a(15)=114$.
+\end{theorem}
+
+\begin{proof}
+Suppose first that thirteen rows contain 100 ones. A row of size $r$
+meets the other twelve in $B\le36$ incidences. Use slopes three
+inside its support and six outside in \eqref{eq:cost}. Then
+\[
+ 198\ge 6(100-r)-3B-6r-21(18-r)\ge114+9r .
+\]
+Thus $r\le9$. Let $k$ count rows of size at least eight and let
+$L$ be their total weight. The remaining $13-k$ rows have size at
+most seven. Since the total weight is 100,
+\[
+ 100-7(13-k)=7k+9\le L\le9k .
+\]
+In particular $k\ge5$. Ten such rows would cost at least
+$F(18,80)=140>3\pair{10}=135$, so $k\le9$.
+The intervening possibilities give
+\[
+\begin{array}{c|rrrrr}
+ k&5&6&7&8&9\\ \hline
+ 7k+9&44&51&58&65&72\\
+ F(18,7k+9)&34&48&66&87&108\\
+ 3\pair{k}&30&45&63&84&108
+\end{array}
+\]
+Only $k=9$ survives. Since $F(18,73)=112>108$, necessarily $L=72$,
+so the nine heavy rows are eights and the remaining four are sevens.
+Equality in the pair cost forces height four in all eighteen columns.
+A seven therefore meets the heavy rows in $7\cdot4=28$ incidences,
+exceeding $3\cdot9=27$. This excludes 100 and every larger weight.
+
+Summing row deletions, with rounding after each step, gives
+\[
+ Z(14,18)\le\left\lfloor14\cdot99/13\right\rfloor=106,\qquad
+ Z(15,18)\le\left\lfloor15\cdot106/14\right\rfloor=113.
+\]
+The following matrix, supplied by Claude during review of the first
+draft, attains the last bound.
+\begin{center}
+\begin{minipage}{0.31\linewidth}
+\begin{verbatim}
+111111000010001000
+000011010110010001
+000100100111111000
+000111011001100000
+101010000101010010
+100101110100000110
+001001101011000010
+001110101000010101
+010010110001001011
+011100010000110010
+000010001110100110
+101000110010100001
+011001000101100101
+100001001000111011
+110000011011010100
+\end{verbatim}
+\end{minipage}
+\end{center}
+It has eight eights and seven sevens. Direct comparison of all
+105 pairs gives maximum intersection three. Equivalently, no
+four-set among the $\binom{18}{4}=3060$ choices belongs to two
+rows. Delete row 2 and then original row 4, both of size seven,
+to attain 106 and 99 in turn.
+\end{proof}
+
+\paragraph{Why the light row matters.}
+The equality case for the nine heavy rows alone is realizable.
+On $\mathbb Z/9\mathbb Z$, take the eighteen translates of
+$\{0,1,3,4\}$ and $\{0,2,3,7\}$ as column supports.
+Each point occurs eight times. Among the ordered differences of
+distinct elements within the two base blocks, each nonzero residue
+occurs three times in total. Thus every pair of rows meets three
+times. It is the requirement of an additional row of size seven
+that gives the contradiction in Theorem~\ref{th:next}.
+
+\section{Verification beyond the five graphs}\label{sec:check}
+
+Two supplementary programs for seventeen columns~\cite{self} also cover the profiles eliminated by hand.
+They provide checks on the reduction. Both start with
+the profiles derived from Lemma~\ref{lem:cap} and the excess
+equations. Neither tests the lemma itself. They share the
+mathematical compatibility criterion but construct the heavy rows
+and traverse the graphs separately.
+
+\paragraph{Splitting equal columns.}
+The program \texttt{screen.py} starts with one block of seventeen columns. When adding a heavy row
+in nonincreasing order of size, split each block of identical prefixes
+into zeros followed by ones in every way consistent with the row size.
+Reject a partial row as soon as it meets an earlier row four times.
+Permutations inside a block preserve all preceding rows, so the splits
+cover every possibility. At full heavy depth keep the lexicographically
+least sorted column list under permutations of equal-sized rows.
+For each graph, greedily partition the candidates into independent
+color classes numbered from one. In the order of these classes a prefix ending in class
+$i$ has clique number at most $i$. Branching backwards through that
+order therefore permits a cutoff when $i$ is below the remaining
+target. A limit of 50\,000 recursive calls per graph guards the
+search. The program treats an interrupted search as a failure.
+Recording the returned call counts gives maxima of $1,1,748,3295,5086$
+in the five successive rows of Table~\ref{tab:orbits}.
+
+\paragraph{Counting columns.}
+The program \texttt{audit.py} specifies the multiset of columns of height
+at least three and the multiset of missing pair incidences. For
+three or four heavy rows every such column costs at least one unit
+above $h-1$, so their number plus the total deficit is at most
+$3\pair{k}-\sum h_j+17$. The program charges each selected
+height $h$ its full cost $(h-1)(h-2)/2$ before allocating deficits. For five eights, triples cost zero above
+$2h-3$. The three rows of Table~\ref{tab:cases}
+give $n_3+n_4=6,7,5$ respectively. Thus the loop over five through seven high columns is exhaustive. Here the charge is $(h-2)(h-3)/2$. In all
+cases the pair totals determine the doubles, the prescribed row
+sizes determine the singles, and empty columns fill the width.
+Infeasible multiplicities are discarded. Relabeling every retained
+multiset by all permutations preserving the heavy row sizes marks its whole orbit. For six eights, append every compatible
+eight-set to each five-row representative. Any six-row pattern can
+be obtained this way by first deleting one row. The clique recursion
+uses decreasing indices without a coloring bound.
+
+\begin{table}[htbp]\centering
+\caption{Heavy-row orbits and compatibility graph sizes for seventeen columns.}\label{tab:orbits}
+\small
+\begin{tabular}{lrrl}
+\toprule
+Heavy sizes & Light rows & Orbits & Vertex counts, sorted\\
+\midrule
+$9^2,8^2$ &9&2&0, 0\\
+$8^6$ &7&4&16, 18, 22, 24\\
+$9^2,8$ &11&1&503\\
+$9,8^3$ &10&10&0, 0, 90, 108, 145, 162, 313, 324, 331, 351\\
+$8^5$ &9&10&133, 135, 136, 137, 144, 216, 224, 264, 265, 266\\
+\bottomrule
+\end{tabular}
+\end{table}
+The orbit counts are from the first enumeration. The second gives
+the same lists except for $8^6$, where it retains fifteen extensions
+with respective multiplicities $2,6,5,2$ for the four vertex counts.
+Neither search found any completion. The five graphs of
+Section~\ref{sec:graphs} account for the five largest entries in the
+last row. The other five have case I heights.
+
+\paragraph{Formal checks.}
+The Lean 4.36.0 files use only the standard library~\cite{lean}.
+The theorem \texttt{witness} checks by kernel reduction that the list
+of fourteen supports has total size 102, has no repeated position
+within a row, uses positions 1 through 17 and satisfies the pair
+bound. The theorem \texttt{rowCap} deduces $r\le9$ from the displayed
+cost and support inequalities in Lemma~\ref{lem:cap}.
+The theorems \texttt{auxiliary} and \texttt{mainProfiles} solve the
+two excess equations under the stated arithmetic hypotheses.
+In Lemma~\ref{lem:nines}, \texttt{tight} forces $(s,S,T)=(3,21,1)$
+from the two cost bounds, $s\le3$ and $S-T\ge20$.
+Its parameters \texttt{a,s,t} correspond to $s,S,T$. The second
+bound in general form is $100+2\,S\le135+s+4T$, obtained with
+slopes six and four before substituting $s=3$.
+Finally \texttt{five} derives the three height distributions from
+width, mass and pair balance.
+
+For eighteen columns \texttt{witness113} checks all fifteen supports,
+their sizes, total weight and intersections. The lemmas
+\texttt{cap18}, \texttt{heavy18} and \texttt{deletion18} check the row
+bound, the forced triple $(k,L,\text{pair cost})=(9,72,108)$ and the
+rounded deletion bounds. In \texttt{heavy18}, the parameters \texttt{w} and \texttt{p}
+denote $L$ and the pair cost, respectively. Its premises include
+$k\le9$, the bounds on $L$, the pair budget and slopes two and three
+in \eqref{eq:cost}. These slopes suffice for $5\le k\le9$.
+In \texttt{rowCap} and \texttt{cap18} the support variable is the
+quantity $B$ of the corresponding proof. Both witness checks use no axioms. The other axiom reports contain
+at most propositional extensionality, classical choice and quotient
+soundness. The incidence arguments, subfamily exclusions, multigraph
+classification and clique computations are outside the formalization.
+
+\paragraph{Reproduction.}
+Run the listing in Section~\ref{sec:graphs} as a Python script.
+It prints the last three entries of each row of Table~\ref{tab:graphs}
+and raises an exception on a mismatch. Run each supplementary script
+with Python 3.12.3, keeping the first matrix as \texttt{w102.txt}
+beside \texttt{audit.py}. Each script uses one process and only the
+standard library. Run \texttt{lean Bounds624.lean} and
+\texttt{lean Eighteen.lean} with the stated version to reproduce
+the theorem and axiom checks.
+
+\section{Conclusion}
+Kay's table gives the thresholds $65,75,85,94$ at indices 10 through
+13. Theorems~\ref{th:main} and~\ref{th:next} extend this list by
+$a(14)=103$ and $a(15)=114$.
+The distinction between the last two problems lies in the equality
+case. With seventeen columns the heavy rows leave several possible
+patterns. With eighteen columns the thirteen-row pair budget forces
+a uniform height that is already incompatible with a light row.
+
+\section*{Data availability}
+The displayed matrices and embedded program suffice to reproduce the
+finite part of the proof. The project repository and archive listed
+in the References are intended to provide the matrices, the two additional
+enumerations and the Lean source with its toolchain version. These
+artifacts are currently local. The GitHub URL identifies the intended
+public repository. The Zenodo DOI placeholder will be replaced after
+the first publication on Zenodo, once the official identifier is verified.
+
+\section*{AI use disclosure}
+Large language models were used as research and drafting assistants
+during the A006624 workflow in December 2026. They included OpenAI
+Codex and review systems identified in the reports as Claude, DeepSeek,
+Gemini, GLM, Grok, Meta, MiniMax and Qwen. Exact model versions were
+not consistently recorded.
+
+\paragraph{Mathematical analysis.}
+Codex helped interpret the tables, find the weight-102 matrix and
+derive the reduction to five graphs. The first draft gave only
+$109\le a(15)\le114$. The Claude review supplied the weight-113
+matrix and the observation that the earlier upper bound was sharp.
+Codex then derived the direct eighteen-column argument.
+The second-round GLM review supplied the cyclic example illustrating
+the equality case for the nine heavy rows.
+
+\paragraph{Algorithm and code.}
+Codex wrote and ran the enumerations, the five-graph calculation and
+the Lean checks. Additional scripts supplied with the Claude and
+MiniMax reports were replayed locally. The numerical claims are
+based on primary sources and checked artifacts, not on conversational
+assertions or reviewer votes.
+
+\paragraph{Manuscript.}
+Codex assisted in drafting and revision. The reviews prompted
+additional equality arguments, explicit multiplicities and tests
+of the clique numbers. Carlo Corti takes full scientific responsibility
+for the mathematical statements, algorithm, implementation, numerical
+results, validation boundaries and conclusions.
+
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{square}
+C. Corti, \emph{Three cases for the order-16 Zarankiewicz threshold in OEIS
+A006614}, version 1.0.1, 2026.
+\url{https://doi.org/10.5281/zenodo.25195134}.
+
+\bibitem{one}
+C. Corti, \emph{Zarankiewicz's problem for $n\times(n+1)$ matrices:
+the $2\times4$ threshold and five additional terms of OEIS A006618},
+version 1.0.1, 2026.
+\url{https://doi.org/10.5281/zenodo.24898178}.
+
+\bibitem{two}
+C. Corti, \emph{The order-14 Zarankiewicz threshold in OEIS A006619},
+version 1.0.1, 2026.
+\url{https://doi.org/10.5281/zenodo.24891975}.
+
+\bibitem{precedent}
+C. Corti, \emph{Six Zarankiewicz thresholds for binary matrices with
+one fewer column than rows}, accompanying A006623 rectangular
+Zarankiewicz thresholds and biplane witnesses, version 1.0.1, 2026.
+\url{https://doi.org/10.5281/zenodo.25320964}.
+
+\bibitem{self}
+C. Corti, \emph{Zarankiewicz thresholds for $14\times17$ and $15\times18$ binary matrices},
+planned GitHub repository and Zenodo archive, 2026.
+\url{https://github.com/carcorti/A006624},
+\url{https://doi.org/10.5281/zenodo.xxxxxxxx}.
+
+\bibitem{guy}
+R. K. Guy, A many-facetted problem of Zarankiewicz, in
+\emph{The Many Facets of Graph Theory}, Lecture Notes in Mathematics
+110, Springer, 1969, pp.~129--148.
+
+\bibitem{kay}
+A. Kay, \emph{Efficient algorithms for the Zarankiewicz problem},
+author-hosted manuscript, 19 April 2016, Appendix A.3, p.~37.\par
+{\raggedright\url{https://andrewkay.name/maths/Efficient_algorithms_for_the_Zarankiewicz_problem.pdf}.\par}
+
+\bibitem{lean}
+The Lean Language Reference, \emph{Validating a Lean Proof} and
+\emph{Lean 4.36.0}, 2026.
+\url{https://lean-lang.org/doc/reference/latest/ValidatingProofs/},
+\url{https://lean-lang.org/doc/reference/latest/releases/v4.36.0/}.
+
+\bibitem{oeis}
+N. J. A. Sloane and The OEIS Foundation Inc.,
+\emph{The On-Line Encyclopedia of Integer Sequences}, A006624,
+revision 24 of 4 February 2024, incorporating S. A. Irvine's
+clarification of 18 May 2017. Consulted 26 December 2026.
+\url{https://oeis.org/history/view?seq=A006624&v=24}.
+\end{thebibliography}
+\end{document}
