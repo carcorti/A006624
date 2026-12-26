@@ -11,7 +11,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parent
-PAPER = ROOT / "paper/A006624_v3.tex"
+PAPER = ROOT / "paper/A006624.tex"
 FORMAL = ROOT / "formal"
 MANIFEST = ROOT / "checks.sha256"
 

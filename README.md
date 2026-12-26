@@ -1,6 +1,6 @@
 # A006624 · Zarankiewicz thresholds
 
-**Carlo Corti** · [Article source](paper/A006624_v3.tex) · [Terms](data/b006624.txt) · [Extremal matrices](data/a006624.txt)
+**Carlo Corti** · [PDF](paper/A006624.pdf) · [LaTeX](paper/A006624.tex) · [Terms](data/b006624.txt) · [Extremal matrices](data/a006624.txt)
 
 How many ones force two rows to share at least four occupied columns?
 For an `n` by `n+3` binary matrix the least such number is `a(n)`.
@@ -77,7 +77,7 @@ The combinatorial reductions and completeness arguments are in the article.
 
 The article contains its bibliography, matrices and Python listing.
 Use pdfLaTeX with Latin Modern, geometry, AMS packages, booktabs, microtype
-and hyperref (TeX Live). Check references without producing a PDF as follows.
+and hyperref (TeX Live). Rebuild the PDF outside the source tree as follows.
 
 ```sh
 (
@@ -85,16 +85,21 @@ and hyperref (TeX Live). Check references without producing a PDF as follows.
   build=$(mktemp -d)
   echo "$build"
   for pass in 1 2 3; do
-    pdflatex -draftmode -interaction=nonstopmode -halt-on-error \
-      -output-directory="$build" paper/A006624_v3.tex
+    pdflatex -interaction=nonstopmode -halt-on-error \
+      -output-directory="$build" paper/A006624.tex
   done
 )
 ```
 
-For typesetting, omit `-draftmode`. No separate BibTeX run is needed.
+The output is `A006624.pdf` in the printed directory. No separate BibTeX
+run is needed. The manifest covers the distributed PDF. A fresh build
+may differ in timestamps or other metadata.
 
 ## Citation and license
 
-[CITATION.cff](CITATION.cff) records the intended repository, proposed
-version v1.0 and provisional date. The Zenodo DOI is a placeholder pending
-deposit. See [LICENSE](LICENSE) for the MIT + NO CLAUDE License (MITNC-1.0).
+[GitHub](https://github.com/carcorti/A006624) · **v1.0.1** ·
+[Zenodo series DOI](https://doi.org/10.5281/zenodo.25658664)
+
+[CITATION.cff](CITATION.cff) gives the preferred article citation.
+The DOI identifies the full series of releases. See [LICENSE](LICENSE)
+for the MIT + NO CLAUDE License (MITNC-1.0).

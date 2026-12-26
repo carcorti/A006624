@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 type: software
-message: "Please cite the accompanying article. The date and version are planned, and the Zenodo identifier is a placeholder until deposit."
+message: "Please cite the accompanying article. The Zenodo DOI identifies the release series."
 title: "A006624: Extremal binary matrices and verification of two Zarankiewicz thresholds"
 authors:
   - family-names: Corti
@@ -14,11 +14,11 @@ keywords:
   - clique number
   - Lean
 license-url: "https://github.com/carcorti/A006624/blob/main/LICENSE"
-version: v1.0
+version: v1.0.1
 date-released: 2026-12-26
 repository-code: "https://github.com/carcorti/A006624"
-doi: "10.5281/zenodo.xxxxxxxx"
-url: "https://doi.org/10.5281/zenodo.xxxxxxxx"
+doi: "10.5281/zenodo.25658664"
+url: "https://doi.org/10.5281/zenodo.25658664"
 preferred-citation:
   type: article
   title: "Zarankiewicz thresholds for 14 × 17 and 15 × 18 binary matrices"
@@ -27,5 +27,5 @@ preferred-citation:
       given-names: Carlo
       email: carlo.corti@outlook.com
   year: 2026
-  doi: "10.5281/zenodo.xxxxxxxx"
-  url: "https://doi.org/10.5281/zenodo.xxxxxxxx"
+  doi: "10.5281/zenodo.25658664"
+  url: "https://doi.org/10.5281/zenodo.25658664"
